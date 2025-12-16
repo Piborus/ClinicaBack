@@ -1,0 +1,5 @@
+#Rodar o pgadmin4
+docker run --name pgadmin4 -p 15432:80 -e PGADMIN_DEFAULT_EMAIL=admin@admin.com -e PGADMIN_DEFAULT_PASSWORD=admin --network clinica-network dpage/pgadmin4:9.11.0
+
+#Rodar o banco de dados
+docker run --name clinicadb -p 5432:5432 -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=123 -e POSTGRES_DB=clinica --network clinica-network postgres:18
