@@ -6,8 +6,7 @@ import br.ce.clinica.dto.request.PacienteRequest;
 import br.ce.clinica.dto.response.PacienteResponseDTO;
 import br.ce.clinica.service.impl.PacienteServiceImpl;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.properties.bind.DefaultValue;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,10 +15,10 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/paciente")
+@RequiredArgsConstructor
 public class PacienteController {
 
-    @Autowired
-    private PacienteServiceImpl pacienteServiceImpl;
+    private final PacienteServiceImpl pacienteServiceImpl;
 
     @PostMapping
     public ResponseEntity<Paciente> cadastrarPaciente(
@@ -60,15 +59,18 @@ public class PacienteController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping
+    @GetMapping("/search")
     public ResponseEntity<PaginationDTO<PacienteResponseDTO>> listarPaciente(
             @RequestParam(defaultValue = "0", required = false) Integer page,
             @RequestParam(defaultValue = "10", required = false) Integer size,
-            @RequestParam(defaultValue = "sort", required = false) String sort,
+            @RequestParam(required = false) String sort,
             @RequestParam(defaultValue = "asc", required = false) String direction,
-            @RequestParam(defaultValue = "", required = false) String search
+            @RequestParam(required = false) String field,
+            @RequestParam(required = false) String value
     ){
-        pacienteServiceImpl.listarPacientes(page, size, sort, direction, search);
-        return ResponseEntity.ok().build();
+        PaginationDTO<PacienteResponseDTO> result =
+                pacienteServiceImpl.listarPacientes(page, size, sort, direction, field, value);
+
+        return ResponseEntity.ok(result);
     }
 }

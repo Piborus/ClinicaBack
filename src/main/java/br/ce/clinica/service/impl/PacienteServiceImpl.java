@@ -6,17 +6,24 @@ import br.ce.clinica.dto.request.PacienteRequest;
 import br.ce.clinica.dto.response.PacienteResponseDTO;
 import br.ce.clinica.repository.PacienteRepository;
 import br.ce.clinica.service.PacienteService;
-import org.springframework.beans.factory.annotation.Autowired;
+import br.ce.clinica.specification.PacienteSpecification;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class PacienteServiceImpl implements PacienteService {
 
-   @Autowired
-    private PacienteRepository pacienteRepository;
+
+    private final PacienteRepository pacienteRepository;
 
 
     @Override
@@ -83,14 +90,27 @@ public class PacienteServiceImpl implements PacienteService {
         pacienteRepository.deleteById(id);
     }
 
+
     @Override
     public PaginationDTO<PacienteResponseDTO> listarPacientes(
             Integer page,
             Integer size,
             String sort,
             String direction,
-            String search) {
-        return null;
+            String field,
+            String value) {
+        Sort.Direction dir = direction.equalsIgnoreCase("desc") ? Sort.Direction.DESC : Sort.Direction.ASC;
+
+        Pageable pageable = PageRequest.of(page, size, Sort.by(dir, sort));
+
+        Specification<Paciente> spec = PacienteSpecification.byField(field, value);
+
+        Page<PacienteResponseDTO> result = pacienteRepository.findAll(spec, pageable)
+                .map(PacienteResponseDTO::fromEntity);
+
+        return PaginationDTO.from(result);
+
+
     }
 
 

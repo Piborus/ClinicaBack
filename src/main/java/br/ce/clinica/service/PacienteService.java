@@ -9,13 +9,13 @@ import java.util.UUID;
 
 public interface PacienteService {
 
-    public Paciente criarPaciente(PacienteRequest paciente);
+     Paciente criarPaciente(PacienteRequest paciente);
 
-    public PacienteResponseDTO buscarPacientePorId(UUID id);
+     PacienteResponseDTO buscarPacientePorId(UUID id);
 
-    public PacienteResponseDTO atualizarPaciente(PacienteRequest pacienteRequest, UUID id);
+     PacienteResponseDTO atualizarPaciente(PacienteRequest pacienteRequest, UUID id);
 
-    public void deletarPaciente(UUID id);
+     void deletarPaciente(UUID id);
 
-    public PaginationDTO<PacienteResponseDTO> listarPacientes(Integer page, Integer size, String sort, String direction, String search);
+     PaginationDTO<PacienteResponseDTO> listarPacientes(Integer page, Integer size, String sort, String direction, String field, String value);
 }
