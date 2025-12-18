@@ -99,9 +99,14 @@ public class PacienteServiceImpl implements PacienteService {
             String direction,
             String field,
             String value) {
-        Sort.Direction dir = direction.equalsIgnoreCase("desc") ? Sort.Direction.DESC : Sort.Direction.ASC;
+        Pageable pageable;
+        if (sort == null || sort.isBlank()) {
+            pageable = PageRequest.of(page, size);
+        } else {
+            Sort.Direction dir = direction.equalsIgnoreCase("desc") ? Sort.Direction.DESC : Sort.Direction.ASC;
+            pageable = PageRequest.of(page, size, Sort.by(dir, sort));
 
-        Pageable pageable = PageRequest.of(page, size, Sort.by(dir, sort));
+        }
 
         Specification<Paciente> spec = PacienteSpecification.byField(field, value);
 
