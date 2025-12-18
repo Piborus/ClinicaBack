@@ -1,7 +1,5 @@
 package br.ce.clinica.dto.response;
 
-
-
 import org.springframework.data.domain.Page;
 
 import java.util.List;
@@ -17,7 +15,7 @@ public record PaginationDTO<T>(
     public static <T> PaginationDTO<T> from(Page<T> page) {
         return new PaginationDTO<>(
                 page.getContent(),
-                page.getSize(),
+                page.getNumber(),
                 page.getSize(),
                 page.getTotalElements(),
                 page.getTotalPages()

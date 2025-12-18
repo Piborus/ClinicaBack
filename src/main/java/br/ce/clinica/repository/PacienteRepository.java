@@ -14,10 +14,4 @@ public interface PacienteRepository extends JpaRepository<Paciente, UUID>, JpaSp
 
     Optional<Paciente> findByCpf(String cpf);
 
-//    @Query("SELECT p FROM Paciente p WHERE " +
-//            "(:field IS NULL OR " +
-//            "(:field = 'nome' AND p.nome LIKE %:value%) OR " +
-//            "(:field = 'cpf' AND p.cpf LIKE %:value%) OR " +
-//            "(:field = 'email' AND p.email LIKE %:value%))")
-//    Page<Paciente> findByFieldContaining(String field, String value, Pageable pageable);
 }

@@ -3,6 +3,7 @@ package br.ce.clinica.specification;
 import br.ce.clinica.entity.Paciente;
 import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.util.ObjectUtils;
 
 import java.sql.Date;
 import java.util.ArrayList;
@@ -36,7 +37,7 @@ public class PacienteSpecification {
    public static Specification<Paciente> byField(String field, String value) {
        return (root, query, cb) -> {
 
-           if (field == null || value == null || value.isBlank()) {
+           if (ObjectUtils.isEmpty(value) || ObjectUtils.isEmpty(field)) {
                return cb.conjunction();
            }
 
